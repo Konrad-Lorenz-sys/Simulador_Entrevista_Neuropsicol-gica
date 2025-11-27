@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simulador de Entrevista Neuropsicológica · Fundación Universitaria Konrad Lorenz</title>
+
+<style>
+:root{
+  --brand:#4B1D6B; --bg1:#0F0A1F; --bg2:#1A1433; --card:#18112A; --ink:#EDECF4;
+  --muted:#A7A2BD; --accent:#FF2F8E; --cta:#B7F000; --bd:#2A2243;
+  --good:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  color:var(--ink);
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  font:15px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial;
+}
+.container{
+  max-width:1200px;
+  margin:24px auto 40px;
+  padding:24px;
+}
+header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+  text-align:center;
+}
+header img{
+  max-height:80px;
+  width:auto;
+}
+header h1{
+  margin:0;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:.2px;
+}
+header .tag{
+  font-size:12px;
+  padding:2px 10px;
+  border-radius:999px;
+  background:#FFE247;
+  color:#3a3100;
+  font-weight:600;
+}
+header .subtitle{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* layout principal */
+.main-grid{
+  display:grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  gap:18px;
+  margin-top:8px;
+}
+@media(max-width:960px){
+  .main-grid{grid-template-columns:1fr;}
+}
+
+.card{
+  background:rgba(24,17,42,.9);
+  border-radius:16px;
+  border:1px solid var(--bd);
+  padding:16px 18px;
+  backdrop-filter:blur(4px);
+}
+.card h2{
+  margin:0 0 8px;
+  font-size:16px;
+  font-weight:700;
+}
+.card p{
+  margin:4px 0;
+  font-size:14px;
+  color:var(--muted);
+}
+small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* CTA principal */
+.cta-shell{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  border:1px solid #3A2E63;
+  background:#140F26;
+  color:#DCD7EE;
+}
+.badge span{
+  font-size:13px;
+}
+.cta-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:11px 16px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:750;
+  font-size:14px;
+  letter-spacing:.3px;
+  background:linear-gradient(90deg,var(--accent),#FF6DB1);
+  color:#16071A;
+}
+.cta-btn:hover{
+  filter:brightness(1.06);
+}
+.cta-hint{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* lista de pasos */
+.steps{
+  list-style:none;
+  padding:0;
+  margin:8px 0 0;
+}
+.steps li{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px;
+  display:flex;
+  gap:8px;
+}
+.step-num{
+  width:20px;
+  height:20px;
+  border-radius:999px;
+  background:#140F26;
+  border:1px solid var(--bd);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:700;
+  color:#FFE247;
+}
+
+/* sección etiologías */
+.section-title{
+  margin:26px 0 10px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.25px;
+}
+.eti-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+@media(max-width:1024px){
+  .eti-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:640px){
+  .eti-grid{grid-template-columns:1fr;}
+}
+.eti-card h3{
+  margin:0 0 4px;
+  font-size:14px;
+}
+.eti-tagline{
+  font-size:12px;
+  color:var(--muted);
+}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+}
+.chip{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid #3A2E63;
+  color:#DCD7EE;
+}
+
+/* tips */
+.tip-list{
+  margin:6px 0 0 18px;
+  font-size:13px;
+  color:var(--muted);
+}
+.tip-list li{margin-bottom:4px;}
+
+/* footer */
+.footer{
+  margin-top:22px;
+  font-size:11px;
+  color:#b8b3ce;
+  text-align:left;
+  border-top:1px solid #2A2243;
+  padding-top:10px;
+}
+.highlight{
+  color:#FFE247;
+}
+
+/* pequeño resalte para bloques de texto clave */
+.callout{
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px dashed #3A2E63;
+  background:#140F26;
+  font-size:12px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <img src="https://www.konradlorenz.edu.co/wp-content/themes/andreco/images/logo-konrad.png"
+         alt="Fundación Universitaria Konrad Lorenz">
+    <h1>Simulador de Entrevista Neuropsicológica</h1>
+    <span class="tag">Paciente simulado · Programa de Psicología / Neuropsicología</span>
+    <p class="subtitle">
+      Recurso interactivo para practicar la construcción de entrevistas clínicas semiestructuradas por etiología.
+    </p>
+  </header>
+
+  <!-- Bloque principal -->
+  <section class="main-grid">
+    <!-- columna izquierda: qué es y para qué sirve -->
+    <article class="card">
+      <h2>¿Qué vas a hacer en este simulador?</h2>
+      <p>
+        En este recurso asumirás el rol de entrevistador clínico frente a un
+        <strong>paciente simulado</strong> (GPT) que adopta distintos perfiles:
+        trastornos del neurodesarrollo, daño cerebral adquirido, enfermedad cerebrovascular,
+        trastornos psiquiátricos, enfermedades neurodegenerativas y trastornos del movimiento.
+      </p>
+      <p>
+        Tu tarea es <strong>formular preguntas clínicas</strong>, organizar la conversación y recoger
+        información relevante para construir tu propio <strong>modelo de entrevista semiestructurada</strong>
+        según la etiología de base.
+      </p>
+
+      <div class="callout">
+        <strong>Objetivo del simulador:</strong><br>
+        Desarrollar en ti habilidades para adaptar la entrevista clínica a las
+        <span class="highlight">necesidades de cada paciente</span>,
+        formulando preguntas directivas pertinentes y organizadas de forma lógica
+        (historia del problema, síntomas nucleares, funcionalidad, afecto, red de apoyo, etc.).
+      </div>
+    </article>
+
+    <!-- columna derecha: CTA y pasos -->
+    <aside class="card">
+      <div class="cta-shell">
+        <span class="badge">
+          <span>Paciente simulado · Interacción en tiempo real</span>
+        </span>
+
+        <!-- https://chatgpt.com/g/g-69285e5f763c81919c6c4334df9e0ca2-neurolab-simulador-de-pacientes -->
+        <a class="cta-btn"
+           href="https://chatgpt.com/g/g-69285e5f763c81919c6c4334df9e0ca2-neurolab-simulador-de-pacientes"
+           target="_blank"
+           rel="noopener noreferrer">
+          Abrir paciente simulado e iniciar entrevista
+        </a>
+
+        <p class="cta-hint">
+          Se abrirá una nueva pestaña con el paciente simulado.
+          Asegúrate de iniciar sesión en tu cuenta de ChatGPT para que el recurso funcione correctamente.
+        </p>
+
+        <h2 style="font-size:14px;margin-top:8px;">Cómo usar este simulador</h2>
+        <ul class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <span>Haz clic en el botón <strong>“Abrir paciente simulado”</strong>.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>En la primera interacción, <strong>elige la etiología</strong> con la que quieras practicar (TDAH, TCE, ACV, etc.).</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>Conduce la entrevista como lo harías en la vida real: formula preguntas abiertas, de seguimiento y cerradas cuando sea necesario.</span>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <span>Toma notas de las respuestas y, al final, organiza tu <strong>modelo de entrevista semiestructurada</strong> (bloques y dominios evaluados).</span>
+          </li>
+          <li>
+            <span class="step-num">5</span>
+            <span>Si tu docente lo solicita, guarda un resumen escrito o captura de tu modelo para entregarlo como evidencia.</span>
+          </li>
+        </ul>
+
+        <small>
+          Nota: este recurso es exclusivamente académico.
+          No reemplaza procesos de evaluación, diagnóstico o tratamiento psicológico reales.
+        </small>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Sección etiologías -->
+  <h2 class="section-title">Escenarios clínicos disponibles</h2>
+  <section class="eti-grid">
+
+    <article class="card eti-card">
+      <h3>1. Trastornos del neurodesarrollo (TDAH / TEA adulto)</h3>
+      <p class="eti-tagline">
+        Paciente joven-adulto con historia de dificultades atencionales, organización deficiente e impulsividad.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Historia del síntoma</span>
+        <span class="chip">Funciones ejecutivas</span>
+        <span class="chip">Impulsividad</span>
+        <span class="chip">Impacto laboral / académico</span>
+      </div>
+    </article>
+
+    <article class="card eti-card">
+      <h3>2. Daño cerebral adquirido (TCE)</h3>
+      <p class="eti-tagline">
+        Adulto con antecedente de accidente (TCE), cambios en memoria, irritabilidad y desempeño laboral.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Reconstrucción del evento</span>
+        <span class="chip">Funcionalidad premórbida</span>
+        <span class="chip">Síntomas actuales</span>
+        <span class="chip">Estado emocional</span>
+      </div>
+    </article>
+
+    <article class="card eti-card">
+      <h3>3. Enfermedad cerebrovascular (ACV)</h3>
+      <p class="eti-tagline">
+        Paciente con ACV isquémico, secuelas en lenguaje y funcionalidad, acompañado de familiar.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Cronología del ACV</span>
+        <span class="chip">Lenguaje expresivo</span>
+        <span class="chip">AVD e impacto funcional</span>
+        <span class="chip">Estado de ánimo</span>
+      </div>
+    </article>
+
+    <article class="card eti-card">
+      <h3>4. Trastornos psiquiátricos</h3>
+      <p class="eti-tagline">
+        Paciente con diagnóstico previo (ej. esquizofrenia / depresión mayor), baja motivación y dificultades funcionales.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Síntomas psicóticos</span>
+        <span class="chip">Estado afectivo</span>
+        <span class="chip">Funciones ejecutivas</span>
+        <span class="chip">Red de apoyo</span>
+      </div>
+    </article>
+
+    <article class="card eti-card">
+      <h3>5. Enfermedades neurodegenerativas</h3>
+      <p class="eti-tagline">
+        Persona mayor con deterioro progresivo de memoria, desorientación y aumento en dependencia del cuidador.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Orientación temporal</span>
+        <span class="chip">Memoria reciente</span>
+        <span class="chip">Actividades de la vida diaria</span>
+        <span class="chip">Conciencia del deterioro</span>
+      </div>
+    </article>
+
+    <article class="card eti-card">
+      <h3>6. Trastornos del movimiento</h3>
+      <p class="eti-tagline">
+        Paciente con enfermedad de Parkinson u otro trastorno del movimiento, con síntomas motores, cambios cognitivos y afectivos.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Síntomas motores</span>
+        <span class="chip">Riesgo de caídas</span>
+        <span class="chip">Cognición leve</span>
+        <span class="chip">Motivación y afrontamiento</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Tips finales -->
+  <section class="card" style="margin-top:18px;">
+    <h2>Antes de empezar tu entrevista…</h2>
+    <ul class="tip-list">
+      <li>Clarifica mentalmente el <strong>objetivo clínico</strong> de la entrevista para esa etiología.</li>
+      <li>Piensa en bloques: <em>inicio / historia del problema – síntomas nucleares – funcionamiento – afecto – red de apoyo / cierre</em>.</li>
+      <li>Prioriza <strong>preguntas abiertas</strong> al inicio y usa preguntas cerradas para precisar información.</li>
+      <li>Mientras entrevistas, toma nota de qué <strong>dominios cognitivos, emocionales o funcionales</strong> estás explorando con cada pregunta.</li>
+      <li>Al finalizar, resume tu modelo de entrevista: orden de los bloques y 2–3 preguntas claves por bloque.</li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    Recurso académico diseñado como apoyo a la formación en entrevista clínica y neuropsicológica.
+    Uso exclusivo en contextos de docencia de la
+    <span class="highlight">Fundación Universitaria Konrad Lorenz</span>.
+  </div>
+
+</div>
+</body>
+</html>
